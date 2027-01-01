@@ -4,7 +4,7 @@
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-orange)](https://tensorflow.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-A **Bidirectional LSTM (Long Short-Term Memory)** model for binary sentiment classification on the [IMDB Movie Reviews](https://ai.stanford.edu/~amaas/data/sentiment/) dataset, achieving **~89% test accuracy** with full evaluation pipeline, ROC/PR curves, and a custom review predictor.
+A **Bidirectional LSTM (Long Short-Term Memory)** model for binary sentiment classification on the [IMDB Movie Reviews](https://ai.stanford.edu/~amaas/data/sentiment/) dataset, with ROC and precision-recall curves and a command-line review predictor.
 
 ---
 
@@ -22,25 +22,17 @@ A **Bidirectional LSTM (Long Short-Term Memory)** model for binary sentiment cla
 
 ---
 
-## Project Structure
+## Project structure
 
 ```
-rnn_sentiment_analysis/
-├── src/
-│   ├── model.py       # BiLSTM architecture & callbacks
-│   ├── preprocess.py  # IMDB loading, tokenization, padding
-│   ├── train.py       # Training pipeline
-│   ├── evaluate.py    # Evaluation, visualization, inference
-│   └── utils.py       # Plotting and metrics helpers
-├── tests/
-│   └── test_model.py  # Unit tests (pytest)
-├── notebooks/
-│   └── exploration.ipynb
-├── outputs/           # Plots, metrics.json
-├── checkpoints/       # Best model .h5
-├── requirements.txt
-├── .gitignore
-└── README.md
+RNN-SENTIMENT-ANALYZER/
+├── model.py         # BiLSTM architecture and callbacks
+├── preprocess.py    # IMDB loading, tokenization, padding
+├── train.py         # Training pipeline
+├── evaluate.py      # Evaluation, plots and single-review prediction
+├── utils.py         # Plotting and metrics helpers
+├── test_model.py    # Unit tests (pytest)
+└── requirements.txt
 ```
 
 ---
@@ -49,8 +41,8 @@ rnn_sentiment_analysis/
 
 ```bash
 # 1. Clone
-git clone https://github.com/<your-username>/rnn_sentiment_analysis.git
-cd rnn_sentiment_analysis
+git clone https://github.com/Aoun-source/RNN-SENTIMENT-ANALYZER.git
+cd RNN-SENTIMENT-ANALYZER
 
 # 2. Create environment
 python -m venv venv
@@ -65,7 +57,6 @@ pip install -r requirements.txt
 ## Training
 
 ```bash
-cd src
 python train.py
 ```
 
@@ -77,8 +68,7 @@ Training runs for up to 30 epochs with early stopping on AUC-ROC. Best model sav
 
 ```bash
 # Full evaluation on test set
-cd src
-python evaluate.py --model ../checkpoints/best_rnn_model.h5
+python evaluate.py --model checkpoints/best_rnn_model.h5
 ```
 
 Outputs:
@@ -92,13 +82,12 @@ Outputs:
 ## Predict a Custom Review
 
 ```bash
-cd src
 python evaluate.py \
-  --model ../checkpoints/best_rnn_model.h5 \
+  --model checkpoints/best_rnn_model.h5 \
   --review "This film was absolutely brilliant. One of the best I have seen."
 ```
 
-Example output:
+Output format:
 ```
 === Sentiment Prediction ===
   Review   : This film was absolutely brilliant. One of the best...
@@ -111,7 +100,7 @@ Example output:
 ## Run Tests
 
 ```bash
-pytest tests/ -v
+pytest test_model.py -v
 ```
 
 ---
@@ -133,11 +122,7 @@ pytest tests/ -v
 
 ## Results
 
-| Metric    | Value  |
-|-----------|--------|
-| Accuracy  | ~89%   |
-| AUC-ROC   | ~0.96  |
-| F1 Score  | ~0.89  |
+`train.py` writes the test metrics to `outputs/metrics.json`, and `evaluate.py` saves the plots to `outputs/`. Trained weights aren't committed, so run the training step to get them.
 
 ---
 
@@ -153,8 +138,7 @@ See `requirements.txt`. Key dependencies:
 
 ## Author
 
-**Syed Aoun Haider** — Aspiring ML/AI Engineer  
-[GitHub](https://github.com/) • [LinkedIn](https://linkedin.com/)
+Syed Aoun Haider · [Portfolio](https://syed-aoun-haider.netlify.app) · [GitHub](https://github.com/Aoun-source) · [LinkedIn](https://linkedin.com/in/syed-aoun-haider)
 
 ---
 
